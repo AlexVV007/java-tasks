@@ -1,6 +1,7 @@
 package task.repository.impl;
 
 import lombok.AllArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import task.model.Task;
 import task.model.User;
@@ -11,7 +12,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
-
+@Profile("in-memory")
 @Repository
 public class UserRepositoryImpl implements UserRepository{
 

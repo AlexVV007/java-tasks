@@ -1,16 +1,21 @@
 package task.model;
 
+import jakarta.persistence.*;
 import lombok.*;
 
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "tasks")
 @Builder
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Task {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long taskId;
 
     @NonNull

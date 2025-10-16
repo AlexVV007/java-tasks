@@ -38,13 +38,13 @@ class TaskServiceImplTest {
 
     @Test
     void getAllTasks_WhenTasksExist_ReturnsTaskList() {
-        when(taskRepository.findAllIsDeleteFalse()).thenReturn(List.of(task));
+        when(taskRepository.findByIsDeleteFalse()).thenReturn(List.of(task));
 
         List<Task> result = taskService.getAllTasks();
 
         assertEquals(1, result.size());
         assertEquals("Test task", result.get(0).getTaskText());
-        verify(taskRepository).findAllIsDeleteFalse();
+        verify(taskRepository).findByIsDeleteFalse();
     }
 
     @Test
