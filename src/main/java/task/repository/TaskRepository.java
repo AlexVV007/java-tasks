@@ -11,6 +11,7 @@ public interface TaskRepository {
     public List<Task> findByUserIdAndIsDeleteFalse(Long userId);
     public List<Task> findByUserIdAndIsCompleteFalseAndIsDeleteFalse(Long userId) ;
     public Task save(Task task) ;
+    public Optional<Task> findByIdAndIsDeleteFalse(Long taskId);
     public void markAsDeleted(Long taskId);
 
 }
