@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: task.controller.NotificationControllerTest
--------------------------------------------------------------------------------
-Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.03 s -- in task.controller.NotificationControllerTest

@@ -1,0 +1,10 @@
+task\repository\impl\NotificationRepositoryImplTest.class
+task\controller\UserControllerTest.class
+task\TaskApplicationTests.class
+task\controller\TaskControllerTest.class
+task\service\impl\NotificationServiceImplTest.class
+task\repository\impl\TaskRepositoryImplTest.class
+task\service\impl\TaskServiceImplTest.class
+task\service\impl\UserServiceImplTest.class
+task\repository\impl\UserRepositoryImplTest.class
+task\controller\NotificationControllerTest.class
