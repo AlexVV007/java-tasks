@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import lombok.AllArgsConstructor;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 
 import task.model.Notification;
 import task.model.Task;
@@ -19,22 +22,35 @@ public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepository;
 
     @Override
+    @Cacheable(value = "tasks", key = "'all'")
     public List<Task> getAllTasks() {
         return taskRepository.findByIsDeleteFalse();
     }
     @Override
-    public List<Task> getUserTasks(Long userId) {
+    @Cacheable(value = "tasks", key = "'user:' + #userId")
+        public List<Task> getUserTasks(Long userId) {
         return taskRepository.findByUserIdAndIsDeleteFalse(userId);
     }
     @Override
+    @Cacheable(value = "tasks", key = "'pending user:' + #userId")
     public List<Task> getUserTasksPending(Long userId) {
         return taskRepository.findByUserIdAndIsCompleteFalseAndIsDeleteFalse(userId);
     }
     @Override
+    @Caching(evict = {
+            @CacheEvict(value = "tasks", key = "'all'"),
+            @CacheEvict(value = "tasks", key = "'user:' + #task.userId"),
+            @CacheEvict(value = "tasks", key = "'pending user:' + #task.userId")
+    })
     public Task createTask(Task task) {
         return taskRepository.save(task);
     }
     @Override
+    @Caching(evict = {
+            @CacheEvict(value = "tasks", key = "'all'"),
+            @CacheEvict(value = "tasks", key = "'user:' + #task.userId"),
+            @CacheEvict(value = "tasks", key = "'pending user:' + #task.userId")
+    })
     public void deleteTask(Long taskId) {
         taskRepository.markAsDeleted(taskId);
     }
