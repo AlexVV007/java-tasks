@@ -11,6 +11,7 @@ services:
     depends_on:
       - postgres
       - redis
+      - rabbitmq
 
   postgres:
     image: postgres:15.0-alpine
@@ -30,7 +31,16 @@ services:
     ports:
       - "6379:6379"
     restart: always
-
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: [ "CMD", "rabbitmqctl", "status" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 volumes:
   pgdata:
 
