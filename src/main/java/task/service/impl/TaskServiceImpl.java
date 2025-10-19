@@ -20,7 +20,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     public List<Task> getAllTasks() {
-        return taskRepository.findAllIsDeleteFalse();
+        return taskRepository.findByIsDeleteFalse();
     }
     @Override
     public List<Task> getUserTasks(Long userId) {

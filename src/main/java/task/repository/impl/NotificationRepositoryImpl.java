@@ -1,6 +1,7 @@
 package task.repository.impl;
 
 import lombok.AllArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import task.model.Notification;
 import task.model.User;
@@ -10,7 +11,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
-
+@Profile("in-memory")
 @Repository
 public class NotificationRepositoryImpl implements NotificationRepository {
 

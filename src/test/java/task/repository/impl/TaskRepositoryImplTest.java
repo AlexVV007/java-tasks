@@ -32,7 +32,7 @@ class TaskRepositoryImplTest {
         Task saved = repository.save(task);
 
         assertNotNull(saved.getTaskId(), "Id должен быть назначен");
-        assertEquals(1, repository.findAllIsDeleteFalse().size(), "В репозитории должен быть 1 элемент");
+        assertEquals(1, repository.findByIsDeleteFalse().size(), "В репозитории должен быть 1 элемент");
     }
 
     @Test
@@ -82,7 +82,7 @@ class TaskRepositoryImplTest {
         repository.markAsDeleted(saved.getTaskId());
 
         // findById должен вернуть empty, т.к. task помечен как удаленный
-        assertTrue(repository.findByIdAndIsDeleteFalse(saved.getTaskId()).isEmpty());
+        assertTrue(repository.findByTaskIdAndIsDeleteFalse(saved.getTaskId()).isEmpty());
     }
 
     @Test
@@ -90,6 +90,6 @@ class TaskRepositoryImplTest {
         // не должно кидать исключения при пометке несуществующего id
         repository.markAsDeleted(999L);
         // репозиторий по-прежнему пуст
-        assertTrue(repository.findAllIsDeleteFalse().isEmpty());
+        assertTrue(repository.findByIsDeleteFalse().isEmpty());
     }
 }

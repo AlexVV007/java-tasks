@@ -1,6 +1,7 @@
 package task.repository.impl;
 
 import lombok.AllArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import task.model.Task;
@@ -12,13 +13,13 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
-
+@Profile("in-memory")
 @Repository
 public class TaskRepositoryImpl implements TaskRepository {
     private final ConcurrentHashMap<Long, Task> tasks = new ConcurrentHashMap<>();
     private final AtomicLong idCounter = new AtomicLong(1);
     @Override
-    public List<Task> findAllIsDeleteFalse() {
+    public List<Task> findByIsDeleteFalse() {
         return tasks.values().stream()
                 .filter(task -> !task.getIsDelete())
                 .collect(Collectors.toList());
@@ -47,7 +48,7 @@ public class TaskRepositoryImpl implements TaskRepository {
         return task;
     }
     @Override
-    public Optional<Task> findByIdAndIsDeleteFalse(Long taskId) {
+    public Optional<Task> findByTaskIdAndIsDeleteFalse(Long taskId) {
         Task task = tasks.get(taskId);
         return (task != null && !task.getIsDelete()) ? Optional.of(task) : Optional.empty();
     }
