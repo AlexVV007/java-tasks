@@ -47,6 +47,11 @@ public class TaskRepositoryImpl implements TaskRepository {
         return task;
     }
     @Override
+    public Optional<Task> findByIdAndIsDeleteFalse(Long taskId) {
+        Task task = tasks.get(taskId);
+        return (task != null && !task.getIsDelete()) ? Optional.of(task) : Optional.empty();
+    }
+    @Override
     public void markAsDeleted(Long taskId) {
         Optional.ofNullable(tasks.get(taskId))
                 .ifPresent(task -> task.setIsDelete(true));
