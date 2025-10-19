@@ -9,11 +9,10 @@ import task.repository.NotificationRepository;
 import task.repository.TaskRepository;
 
 import java.util.List;
-@Profile("h2")
+@Profile({"h2", "postgres"})
 @Repository
 public interface NotificationRepositoryJra extends NotificationRepository, JpaRepository<Notification, Long> {
-    @Override
     public List<Notification> findByUserId(Long userId);
-    @Override
+
     public List<Notification> findByUserIdAndIsReadFalse(Long userId);
 }

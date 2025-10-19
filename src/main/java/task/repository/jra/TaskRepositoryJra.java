@@ -18,16 +18,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 
-@Profile("h2")
+@Profile({"h2", "postgres"})
 @Repository
 public interface TaskRepositoryJra extends TaskRepository, JpaRepository<Task, Long> {
-    @Override
+
+
     public List<Task> findByIsDeleteFalse();
-    @Override
+
     public List<Task> findByUserIdAndIsDeleteFalse(Long userId);
-    @Override
+
     public List<Task> findByUserIdAndIsCompleteFalseAndIsDeleteFalse(Long userId) ;
-    @Override
+
     public Optional<Task> findByTaskIdAndIsDeleteFalse(Long taskId);
     @Transactional
     @Modifying
